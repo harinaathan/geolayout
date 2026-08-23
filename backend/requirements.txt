@@ -1,0 +1,13 @@
+# Core web app — no FastAPI needed; Starlette (the ASGI layer FastAPI itself
+# is built on) plus Pydantic for validation keeps this a two-dependency app.
+starlette>=0.37
+uvicorn[standard]>=0.30
+pydantic>=2.7
+
+# Optional: only imported when ANTHROPIC_API_KEY is set. Without it, chat
+# falls back to a rule-based offline parser (see app/llm.py) — the app runs
+# fine without installing this.
+anthropic>=0.34
+
+# Dev/test only
+pytest>=8.0
